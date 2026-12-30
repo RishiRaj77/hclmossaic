@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>L&amp;T Finance — Photo Booth</title>
+  <link rel="stylesheet" href="/style.css?v=6" />
+</head>
+<body>
+  <main class="app">
+    <div class="studio">
+      <!-- Centered Brand Logo -->
+      <header class="brand-bar">
+        <img
+          class="brand-logo"
+          src="/logo.png?v=2"
+          alt="L&T Finance — @Everything Possible"
+          width="1124"
+          height="576"
+        />
+      </header>
+
+      <!-- Minimal Error / Info Banner -->
+      <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- 1. Camera Panel -->
+      <section id="camera-panel" class="panel" aria-label="Camera">
+        <div class="frame-box">
+          <div id="camera-loading" class="camera-loading" aria-hidden="true">
+            <span class="loader-ring"></span>
+          </div>
+          <video id="camera-video" autoplay playsinline muted></video>
+          <div class="frame-guides" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div id="camera-flash" class="flash-overlay" aria-hidden="true"></div>
+          <div class="frame-top">
+            <span id="camera-label" class="glass-pill">Front Camera</span>
+          </div>
+        </div>
+
+        <div class="camera-dock">
+          <span class="dock-spacer" aria-hidden="true"></span>
+
+          <button id="btn-capture" class="shutter-btn" type="button" aria-label="Capture photo" disabled>
+            <span class="shutter-inner"></span>
+          </button>
+
+          <button id="btn-flip" class="dock-side" type="button" aria-label="Switch front and back camera">
+            <span class="dock-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4" />
+                <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+              </svg>
+            </span>
+            <span class="dock-label">Flip</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Preview & Send Panel -->
+      <section id="preview-panel" class="panel hidden" aria-label="Review photo">
+        <div class="frame-box preview-box">
+          <img id="preview-img" alt="Captured photo preview" />
+          <div class="frame-top">
+            <span id="preview-source" class="glass-pill">Preview</span>
+          </div>
+        </div>
+
+        <div id="progress-wrap" class="progress-wrap hidden">
+          <div class="progress-meta">
+            <span id="progress-label">Uploading photo…</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div id="progress-bar-role" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="preview-actions">
+          <button id="btn-retake" class="btn btn-outline" type="button">Retake</button>
+          <button id="btn-send" class="btn btn-brand" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            <span>Send Photo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Success Panel -->
+      <section id="success-panel" class="panel hidden" aria-label="Upload complete">
+        <div class="success-card">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2>Photo Sent!</h2>
+          <p id="success-details" class="success-sub">Your photo has been uploaded successfully.</p>
+          <div class="success-thumb-wrap">
+            <img id="success-thumb" class="success-thumb" alt="Uploaded photo" />
+          </div>
+          <div class="preview-actions">
+            <a id="success-link" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Photo</a>
+            <button id="btn-another" class="btn btn-brand" type="button">Take Another</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <canvas id="capture-canvas" class="sr-only" aria-hidden="true"></canvas>
+  </main>
+
+  <script type="module" src="/app.js?v=5"></script>
+</body>
+</html>
