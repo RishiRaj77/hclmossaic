@@ -6,7 +6,7 @@ declare const Netlify:
 
 function getEnv(key: string): string {
   const fromNetlify = typeof Netlify !== 'undefined' ? Netlify?.env?.get(key) : undefined;
-  return (fromNetlify ?? process.env[key] ?? '').trim();
+  return (fromNetlify || process.env[key] || '').trim();
 }
 
 function signCloudinaryParams(params: Record<string, string | number>, apiSecret: string): string {
@@ -41,8 +41,13 @@ export default async (req: Request): Promise<Response> => {
   const folder = getEnv('CLOUDINARY_FOLDER').replace(/^\/+|\/+$/g, '');
 
   if (!cloudName || !apiKey || !apiSecret) {
+    const missing = [
+      !cloudName && 'CLOUDINARY_CLOUD_NAME',
+      !apiKey && 'CLOUDINARY_API_KEY',
+      !apiSecret && 'CLOUDINARY_API_SECRET',
+    ].filter(Boolean);
     return jsonResponse(
-      { error: 'Cloudinary environment variables are not configured on Netlify.' },
+      { error: `Missing Netlify env var(s): ${missing.join(', ')}. Trigger a redeploy after setting them.` },
       500
     );
   }
